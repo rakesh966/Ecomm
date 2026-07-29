@@ -1,4 +1,4 @@
-package com.ecomm.user.entity;
+package com.ecomm.user.enums;
 
 public enum RoleType {
 

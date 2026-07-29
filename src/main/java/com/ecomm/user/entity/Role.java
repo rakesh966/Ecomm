@@ -1,11 +1,16 @@
 package com.ecomm.user.entity;
 
+import java.util.List;
+
+import com.ecomm.user.enums.RoleType;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,7 +28,8 @@ public class Role {
 	private Integer roleId;
 	
 	@Enumerated(EnumType.STRING)
-	private RoleType roleName;
+	private RoleType roleName=RoleType.CUSTOMER;
 	
-	
+	@OneToMany(mappedBy = "role")
+	private List<User> users;
 }

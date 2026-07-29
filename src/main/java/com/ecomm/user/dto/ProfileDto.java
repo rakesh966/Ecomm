@@ -15,6 +15,6 @@ public class ProfileDto {
 	
 	private LocalDate dob;
 	
-	private String phone;
+	private String phone; 
 
 }

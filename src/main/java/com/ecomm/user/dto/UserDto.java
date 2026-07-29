@@ -14,4 +14,6 @@ public class UserDto {
 	private LocalDateTime createdAt;
 	
 	private ProfileDto profileDto;
+	
+	private RoleDto roleDto;
 }

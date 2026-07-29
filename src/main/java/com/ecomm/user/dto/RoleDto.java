@@ -1,6 +1,6 @@
 package com.ecomm.user.dto;
 
-import com.ecomm.user.entity.RoleType;
+import com.ecomm.user.enums.RoleType;
 
 import lombok.Data;
 

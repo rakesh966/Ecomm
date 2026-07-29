@@ -6,8 +6,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.ecomm.user.entity.Role;
+import com.ecomm.user.enums.RoleType;
+
 import java.util.List;
-import com.ecomm.user.entity.RoleType;
 
 
 @Repository

@@ -2,7 +2,7 @@ package com.ecomm.user.request;
 
 import java.time.LocalDate;
 
-import com.ecomm.user.entity.RoleType;
+import com.ecomm.user.enums.RoleType;
 
 import lombok.Data;
 
