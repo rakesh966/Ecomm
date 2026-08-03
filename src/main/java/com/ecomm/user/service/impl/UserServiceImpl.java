@@ -48,6 +48,7 @@ public class UserServiceImpl implements UserService {
 			throw new AppException("Role Not Found!", HttpStatus.NOT_FOUND);
 		}
 		
+		
 		User alreadyExists = urepo.findByEmail(request.getEmail()).orElse(null);
 		
 		
@@ -61,6 +62,8 @@ public class UserServiceImpl implements UserService {
 		Profile p=mapper.map(request, Profile.class);
 		p.setUser(u);
 		p=pservice.addprofile(p);
+		
+		
 		UserDto dto = mapper.map(u, UserDto.class);
 		ProfileDto pdto=mapper.map(p, ProfileDto.class);
 		dto.setProfileDto(pdto);
@@ -73,8 +76,10 @@ public class UserServiceImpl implements UserService {
 	public UserDto getUserById(Integer userId) {
 		User u = urepo.findById(userId).orElseThrow(() -> new AppException("User not found", HttpStatus.NOT_FOUND));
 		ProfileDto pdto=pservice.getProfileByUserId(userId);
+		RoleDto rdto=rservice.getRoleById(userId);
 		UserDto dto=mapper.map(u, UserDto.class);
 		dto.setProfileDto(pdto);
+		dto.setRoleDto(rdto);
 		
 		return dto;
 	}
@@ -92,8 +97,11 @@ public class UserServiceImpl implements UserService {
 		User u = urepo.findById(userId).orElse(null);
 		if (u == null) {
 			throw new AppException("user not found", HttpStatus.NOT_FOUND);
+			
 		}
+		pservice.deleteprofile(userId);
 		urepo.deleteById(userId);
+		
 
 	}
 

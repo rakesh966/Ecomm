@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.ManyToAny;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -47,9 +48,10 @@ public class User {
 		this.modifiedAt=LocalDateTime.now();
 	}
 	
-	@OneToOne(mappedBy = "user")
+	@OneToOne(mappedBy = "user",
+	          cascade = CascadeType.ALL,
+	          orphanRemoval = true)
 	private Profile profile;
-	
 	@ManyToOne
 	@JoinColumn(name="role_id")
 	private Role role;
