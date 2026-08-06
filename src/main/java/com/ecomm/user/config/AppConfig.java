@@ -13,8 +13,10 @@ import com.cloudinary.Cloudinary;
 
 @Configuration
 public class AppConfig {
+	
 
 	@Value("${cloudinary.cloud-name}")
+	
 	private String cloud_name;
 	
 	@Value("${cloudinary.api-key}")

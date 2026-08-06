@@ -32,7 +32,7 @@ public class CloudinaryServiceImpl implements CloudinaryService {
 		
 			if(image!=null&&!image.isEmpty()) {
 			
-			Map<?, ?> result=cloudinary.uploader().upload(image, ObjectUtils.emptyMap());
+			Map<?, ?> result=cloudinary.uploader().upload(image.getBytes(), ObjectUtils.emptyMap());
 			String publicId=result.get("public_id").toString();
 			String imageUrl=result.get("secure_url").toString();
 			response=new CloudinaryResponse(imageUrl, publicId);
@@ -53,7 +53,8 @@ public class CloudinaryServiceImpl implements CloudinaryService {
 				throw new AppException("An error occurred!", HttpStatus.BAD_REQUEST); 
 			}
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			
+			
 			e.printStackTrace();
 		}
 		

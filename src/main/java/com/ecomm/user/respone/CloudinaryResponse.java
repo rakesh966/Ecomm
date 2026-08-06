@@ -11,5 +11,5 @@ public class CloudinaryResponse {
 
 	private String imageUrl;
 	
-	private String publicId;
+	private String publicId;  
 }

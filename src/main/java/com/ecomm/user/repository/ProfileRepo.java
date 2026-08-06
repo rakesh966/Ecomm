@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 
 import com.ecomm.user.entity.Profile;
 import com.ecomm.user.entity.User;
-import java.util.List;
+import java.util.List; 
 
 
 

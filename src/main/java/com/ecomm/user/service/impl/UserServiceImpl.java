@@ -89,9 +89,11 @@ public class UserServiceImpl implements UserService {
 
 		return urepo.findAll()
 				.stream()
-				.map(u -> mapper.map(u, UserDto.class))
+				
+				.map(u->mapper.map(u, UserDto.class))
 				.collect(Collectors.toList());
 	}
+	
 
 	public void deleteUserById(Integer userId) {
 		User u = urepo.findById(userId).orElse(null);
@@ -116,7 +118,7 @@ public class UserServiceImpl implements UserService {
 		if (!alreadyExists.getPassword().equals(request.getPassword())) {
 			throw new AppException("Incorrect credentials", HttpStatus.BAD_REQUEST);
 		}
-
+                       
 		UserDto dto = mapper.map(alreadyExists, UserDto.class);
 		ProfileDto pdto=pservice.getProfileByUserId(dto.getUserId());
 		dto.setProfileDto(pdto);
