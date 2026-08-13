@@ -71,10 +71,13 @@ public class ProfileServiceimpl implements ProfileService {
 				cservice.deleteImage(p.getPublicUrl());
 			}
 			CloudinaryResponse response=cservice.uploadImage(image);
-			mapper.map(response, p);
+			p.setImageUrl(response.getImageUrl());
+			p.setPublicUrl(response.getPublicId());
 		}
 	
 		p=prepo.save(p);
+		
+		
 		return mapper.map(p, ProfileDto.class);
 	}
 

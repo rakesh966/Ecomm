@@ -37,9 +37,9 @@ public class ProfileController {
 
 	@PutMapping(value="/update/{profileId}",consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
 	public ResponseEntity<?> updateProfile(@PathVariable Integer profileId,
-										 
+							  			 
 										   @RequestPart(value="image",required = false) MultipartFile image,
-										     @RequestParam String firstName,@RequestParam String lastName,@RequestParam LocalDate dob,@RequestParam String phone){
+										    @RequestParam String firstName,@RequestParam String lastName,@RequestParam LocalDate dob,@RequestParam String phone){
 		ProfileUpdateRequest p=new ProfileUpdateRequest();
 		p.setFirstName(firstName);
 		p.setLastName(lastName);

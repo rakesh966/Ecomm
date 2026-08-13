@@ -7,6 +7,9 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ecomm.user.dto.UserDto;
-
+import com.ecomm.user.exception.AppException;
 import com.ecomm.user.request.LoginRequest;
 import com.ecomm.user.request.RegisterRequest;
 import com.ecomm.user.respone.ApiResponse;
@@ -24,13 +27,17 @@ import com.ecomm.user.service.UserService;
 
 @RestController
 @RequestMapping("/user")
+@CrossOrigin(origins = "http://localhost:5173")
 public class UserController {
 
 	@Autowired
 	private UserService uservice;
 
 	@PostMapping("/register")
-	public ResponseEntity<?> register(@RequestBody RegisterRequest request){
+	public ResponseEntity<?> register( @Validated @RequestBody RegisterRequest request,BindingResult result){
+		if(result.hasErrors()) {
+			throw new AppException(result.getFieldError().getDefaultMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+		}
 		UserDto dto=uservice.register(request);
 		return ResponseEntity.ok(new ApiResponse<>("Data added successfully",dto,HttpStatus.OK));
 	}

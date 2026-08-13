@@ -18,6 +18,7 @@ import com.ecomm.user.exception.AppException;
 import com.ecomm.user.repository.UserRepository;
 import com.ecomm.user.request.LoginRequest;
 import com.ecomm.user.request.RegisterRequest;
+import com.ecomm.user.service.MailSender;
 import com.ecomm.user.service.ProfileService;
 import com.ecomm.user.service.RoleService;
 import com.ecomm.user.service.UserService;
@@ -37,6 +38,7 @@ public class UserServiceImpl implements UserService {
 	
 	@Autowired
 	private RoleService rservice;
+	@Autowired MailSender mservice;
 	
 	@Transactional
 	@Override
@@ -62,6 +64,8 @@ public class UserServiceImpl implements UserService {
 		Profile p=mapper.map(request, Profile.class);
 		p.setUser(u);
 		p=pservice.addprofile(p);
+		
+		mservice.sendmail(request.getEmail(), "Welcome to E-Commerce", request.getFirstName()+" " + "your account Creadted Sucessfully");
 		
 		
 		UserDto dto = mapper.map(u, UserDto.class);
@@ -103,6 +107,7 @@ public class UserServiceImpl implements UserService {
 		}
 		pservice.deleteprofile(userId);
 		urepo.deleteById(userId);
+		mservice.sendmail(u.getEmail(), "E-Commerce", "your Account Deleted Successfully");
 		
 
 	}
@@ -118,6 +123,7 @@ public class UserServiceImpl implements UserService {
 		if (!alreadyExists.getPassword().equals(request.getPassword())) {
 			throw new AppException("Incorrect credentials", HttpStatus.BAD_REQUEST);
 		}
+		mservice.sendmail(request.getEmail(), "E-commerce"," "+ "your Account Login Successfully");
                        
 		UserDto dto = mapper.map(alreadyExists, UserDto.class);
 		ProfileDto pdto=pservice.getProfileByUserId(dto.getUserId());
